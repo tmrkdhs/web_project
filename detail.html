@@ -1,1 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>픽셀아트 비즈 키링 | 상품 상세페이지</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #faf7ed; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; line-height: 1.6; }
+
+.product-page {max-width:860px;margin:auto;background:#faf7ed;color:#302831;overflow:hidden;}
+.product-panel {padding:65px 7%;text-align:center;}
+.product-panel:nth-child(n+4){background:#f7efdc;}
+.product-panel h3 {font-size:clamp(30px,7vw,68px);line-height:1.15;color:#fa88b7;margin:12px 0 35px;letter-spacing:-.06em;}
+.product-panel .kicker {font-size:clamp(16px,3vw,27px);font-weight:800;color:#444;margin:0;}
+.product-panel h4 {margin:12px 0;font-size:20px;}
+.product-panel p {margin:8px 0;}
+.product-panel .photo {display:block;width:100%;height:auto;aspect-ratio: 4/3;object-fit:contain;border-radius:24px;background:#fff9f3;}
+.product-panel .wide {aspect-ratio: 16/10;}
+.product-panel .tag {display:inline-block;background:white;border:3px solid #fa91ba;border-radius:40px;padding:5px 20px;font-weight:900;transform:rotate(-5deg);box-shadow:2px 3px 0 #ddd;}
+.product-panel .basket {border:5px double #a5a5a5;border-radius:40px;padding:25px;background:repeating-linear-gradient(0deg,transparent 0 32px,#bbb 33px,transparent 35px),repeating-linear-gradient(90deg,transparent 0 32px,#bbb 33px,transparent 35px);}
+.product-panel .four,.product-panel .three,.product-panel .two {display:grid;gap:16px;margin-top:24px;}
+.product-panel .four,.product-panel .two {grid-template-columns:repeat(2,minmax(0,1fr));}
+.product-panel .three {grid-template-columns:repeat(3,minmax(0,1fr));}
+.product-panel .tile {padding:20px 12px;border-radius:25px;background:#fce9ef;}
+.product-panel .yellow {background:#fff0c4;}.product-panel .green {background:#e6f6d4;}.product-panel .blue {background:#e3f4fa;}
+.product-panel .tile .photo {background:transparent;}
+.product-panel .number {display:inline-grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#ffc2da;font-weight:900;font-size:22px;}
+.product-panel .detail-grid {display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;}
+.product-panel .detail-item {display:flex;align-items:center;gap:12px;text-align:left;margin:12px 0;padding:14px;border-radius:30px;}
+.product-panel .detail-item .photo {width:90px;flex-shrink:0;aspect-ratio:1;border:3px solid #fa91ba;border-radius:50%;}
+.product-panel .detail-item h4 {font-size:17px;margin:0;}.product-panel .detail-item p {font-size:14px;}
+.product-panel .spec {width:100%;border-collapse:collapse;margin-top:30px;background:white;font-size:14px;}.product-panel .spec th,.product-panel .spec td {padding:14px 8px;border:1px solid #f4d8e3;}.product-panel .spec th {background:#fce9ef;}
+.product-panel .guide {background:#fffdf8;border-radius:25px;padding:25px;text-align:left;}.product-panel .guide h4 {display:inline-block;background:#ffc7dc;border-radius:30px;padding:4px 20px;}.product-panel .guide ul {padding-left:22px;}.product-panel .guide li {margin:5px 0;}.product-panel .guide .two {border-top:1px solid #ddd;padding-top:20px;}.product-panel .guide .two h4 {background:#b6dbc3;}
+.product-panel .customer {margin-top:25px;background:#fffdf8;border-radius:18px;overflow:hidden;text-align:left;}.product-panel .customer h4 {background:#fbd1df;margin:0;padding:12px 22px;}.product-panel .customer div {padding:18px 22px;}
+@media(max-width:600px){.product-panel{padding:40px 5%;}.product-panel .three,.product-panel .detail-grid,.product-panel .guide .two{grid-template-columns:1fr;}.product-panel .basket{padding:12px;}.product-panel .tile{padding:12px 8px;}}
+
+
+.product-panel .custom-tag {background:#0084bd;color:white;border-color:white;}
+.product-panel .steps {margin-top:0;}
+.product-panel .steps .tile {min-height:180px;}
+.product-panel .price-grid .tile {display:flex;flex-direction:column;align-items:center;}
+.size-demo {margin:auto auto 12px; background-color:#ed8eb1;background-image:linear-gradient(white 1px,transparent 1px),linear-gradient(90deg,white 1px,transparent 1px);background-size:12px 12px;border-radius:5px;}
+.size-demo.small {width:48px;height:48px;}.size-demo.medium {width:72px;height:72px;}.size-demo.large {width:96px;height:96px;}
+.price {font-size:25px;color:#492b3b;}.price-note {margin-top:20px; font-size:14px;}
+.home-button {
+    display: inline-block;
+    background: #d65a8e;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.home-button:hover {
+    background: #b83d72;
+}
+
+.home-navigation {
+    text-align: center;
+    padding: 25px;
+    background: #faf7ed;
+}
+</style>
+</head>
+<body>
+<main class="product-page">
+<div class="home-navigation">
+    <a class="home-button" href="index.html">
+        ← 메인화면으로 돌아가기
+    </a>
+</div>
+<!-- 1. 메인 홍보 및 주문 방법 -->
+<div class="product-panel">
+<p class="kicker">나만의 디자인으로 만드는 특별한 키링</p>
+<h3>픽셀아트<br>비즈 키링</h3>
+<span class="tag custom-tag">CUSTOM MADE</span>
+<h4>100% 맞춤 주문제작</h4>
+<p>원하는 디자인 도안을 보내주시면 비즈 키링으로 만들어 드립니다.</p>
+<div class="basket"><div class="four steps">
+<div class="tile blue"><span class="number">1</span><h4>디자인 도안 전송</h4><p>원하는 캐릭터나 디자인의 이미지를 보내주세요.</p></div>
+<div class="tile yellow"><span class="number">2</span><h4>크기 및 도안 확인</h4><p>희망 크기와 제작 가능 여부, 최종 가격을 확인해요.</p></div>
+<div class="tile green"><span class="number">3</span><h4>맞춤 키링 제작</h4><p>확정된 도안을 바탕으로 정성껏 제작해요.</p></div>
+<div class="tile"><span class="number">4</span><h4>포장 및 배송</h4><p>완성된 나만의 키링을 안전하게 보내드려요.</p></div>
+</div></div>
+<h4>세상에 하나뿐인 나만의 키링!</h4>
+<p>정해진 디자인을 판매하는 상품이 아닙니다.</p>
+</div>
+<!-- 2. 사이즈 및 가격 -->
+<div class="product-panel"><p class="kicker">원하는 크기로 만드는 나만의 키링</p><h3>♡ 사이즈 &amp; 가격 ♡</h3>
+<div class="three price-grid">
+<div class="tile"><h4>SMALL</h4><div class="size-demo small"></div><p>최대 4 × 4cm</p><strong class="price">3,000원</strong><p>작고 귀여운 포인트</p></div>
+<div class="tile yellow"><h4>MEDIUM</h4><div class="size-demo medium"></div><p>최대 6 × 6cm</p><strong class="price">5,000원</strong><p>기본 사이즈</p></div>
+<div class="tile green"><h4>LARGE</h4><div class="size-demo large"></div><p>최대 8 × 8cm</p><strong class="price">8,000원</strong><p>크고 섬세한 디자인</p></div>
+</div><div class="guide price-note"><p>※ 크기는 고리를 제외한 키링 본체 기준입니다.</p><p>※ 도안의 복잡도에 따라 추가 비용이 발생할 수 있으며 제작 전 안내합니다.</p><p>※ 8cm 초과 디자인은 별도 문의 바랍니다.</p></div></div>
+<!-- 2. 주문제작 -->
+<div class="product-panel"><p class="kicker">100% Handmade!</p><h3>♡ 주문제작 ♡</h3>
+<span class="tag">DAILY GOODS</span><img class="photo wide" src="extra/handmade.png" alt="가방과 파우치에 달린 키링" loading="lazy">
+<div class="three">
+<div class="tile"><span class="number">1</span><h4>100% Handmade</h4><p>정성 가득한<br>수작업 비즈 키링!</p></div>
+<div class="tile yellow"><span class="number">2</span><h4>다양한 디자인</h4><p>캐릭터/동물/음식<br>도안 확인 후 맞춤 제작!</p></div>
+<div class="tile green"><span class="number">3</span><h4>튼튼한 마감</h4><p>꼼꼼한 마감 처리로<br>오래오래 예쁘게!</p></div></div></div>
+<!-- 3. 키링 디테일 -->
+<div class="product-panel"><p class="kicker">작지만 꼼꼼하게 완성한</p><h3>♡ 키링 디테일 ♡</h3><span class="tag">DETAIL CHECK</span>
+<div class="detail-grid"><div class="tile"><img class="photo" src="extra/detail-main.png" alt="키링 전체 모습" loading="lazy"></div><div>
+<div class="detail-item tile"><img class="photo" src="extra/detail-ring.png" alt="메탈 고리" loading="lazy"><div><h4>튼튼한 고리</h4><p>견고한 메탈 고리로 쉽게 탈부착 가능해요.</p></div></div>
+<div class="detail-item tile green"><img class="photo" src="extra/detail-character.png" alt="캐릭터 확대" loading="lazy"><div><h4>원하는 캐릭터 제작</h4><p>나만의 아이디어를 실제 키링으로</p></div></div>
+<div class="detail-item tile yellow"><img class="photo" src="extra/detail-material.png" alt="소재 확대" loading="lazy"><div><h4>폴리에틸렌 소재</h4><p>잘 바래지 않는 색상</p></div></div></div></div>
+<table class="spec"><thead><tr><th>SIZE</th><th>MATERIAL</th><th>NOTICE</th></tr></thead><tbody><tr><td>최대 40 / 60 / 80mm (선택형)</td><td>폴리에틸렌</td><td>충격이 가해지면 비즈가 끊어질 수 있어요.</td></tr></tbody></table></div>
+<!-- 4. 활용 예시 -->
+<div class="product-panel">
+    <p class="kicker">모아두면 더 귀여운</p>
+    <h3>☆ 주문제작 예시 ☆</h3><span class="tag">PHOTO MOOD CUT</span><img class="photo wide" src="extra/collection.png" alt="캐릭터 키링 모음" loading="lazy">
+<p>아래 사진은 제작 및 활용 예시입니다. 고객님이 보내주신 도안을 바탕으로 맞춤 제작됩니다.</p>
+<div class="three"><div class="tile"><img class="photo" src="extra/desk.png" alt="책상 위 키링" loading="lazy">
+    <h4>책상 위에 톡</h4>
+    <p>다이어리와 문구류 옆에 올려두면 귀여운 굿즈존 완성</p></div>
+    <div class="tile yellow"><img class="photo" src="extra/gift.png" alt="선물 포장 키링" loading="lazy">
+    <h4>선물 포장 위에 톡</h4><p>작은 선물에도 포인트가 되는 캐릭터 키링</p></div>
+    <div class="tile green"><img class="photo" src="extra/postcard.png" alt="엽서와 키링" loading="lazy">
+    <h4>엽서와 함께 톡</h4><p>좋아하는 캐릭터를 더 오래 보고 싶은 순간</p></div></div>
+    <div class="tile blue" style="margin-top:24px">Tip · 여러 개 모아 더 귀엽게! 캐릭터별로 모아두면 소장 욕구가 더 커져요!</div></div>
+<!-- 5. 구매 안내 -->
+<div class="product-panel"><p class="kicker">구매 전 꼭 확인해주세요!</p>
+    <h3>♡ 구매 안내 ♡</h3><span class="tag">Purchase Guide</span><div class="guide">
+        <h4>주문 안내</h4><ul><li>고객센터로 원하는 디자인 이미지와 희망 크기를 보내주세요.</li>
+            <li>제작 가능 여부와 최종 가격을 확인한 뒤 주문을 확정합니다.</li></ul>
+            <h4>제품 안내</h4>
+            <ul>
+                <li>제작 공정상 미세한 스크래치, 작은 점, 인쇄 위치 차이가 있을 수 있습니다.</li>
+                <li>모니터 환경에 따라 실제 색상과 차이가 있을 수 있습니다.</li>
+                <li>강한 충격이나 고온에 노출되지 않도록 주의해주세요.</li>
+            </ul><div class="two"><div>
+                    <h4>배송 안내</h4>
+                    <ul>
+                        <li>주문 확정 후 제작하며 완성된 상품부터 순차 발송됩니다.</li>
+                        <li>제작 기간과 배송 예정일은 도안 확인 후 안내드립니다.</li>
+                        <li>도서산간 지역은 추가 배송비가 발생할 수 있습니다.</li>
+                    </ul></div><div>
+                            <h4>교환·환불 안내</h4><ul><li>상품 불량 및 오배송 시 교환 가능합니다.</li>
+                                <li>맞춤 제작 상품의 교환·반품 조건은 관련 법령에 따라 주문 확정 전에 안내드립니다.</li>
+                                <li>사용 흔적이 있거나 포장이 훼손된 경우 교환·반품이 어려울 수 있습니다.</li>
+                            </ul></div></div></div>
+                                <div class="customer"><h4>CUSTOMER CENTER</h4>
+                                    <div>전화 문의 : 010-0000-0000<br>상담 시간 : 평일 10:00 - 17:00<br>지금 가장 귀여운 포인트를 만나보세요 ♡</div></div></div>
+
+</main>
+</body>
+</html>
 
